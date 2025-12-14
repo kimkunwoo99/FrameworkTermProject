@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>글 관리</title>
+</head>
+<body>
+
+<h2>📋 글 관리</h2>
+
+<table border="1" cellpadding="10">
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>제목</th>
+    <th>작성자</th>
+    <th>작성일</th>
+    <th>관리</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="post : ${posts}">
+    <td th:text="${post.id}"></td>
+    <td th:text="${post.title}"></td>
+    <td th:text="${post.author}"></td>
+    <td th:text="${post.createdAt}"></td>
+    <td>
+      <a th:href="@{'/admin/posts/edit/' + ${post.id}}">✏️ 수정</a>
+      |
+      <a th:href="@{'/admin/posts/delete/' + ${post.id}}"
+         onclick="return confirm('정말 삭제하시겠습니까?')">
+        🗑️ 삭제
+      </a>
+    </td>
+  </tr>
+  </tbody>
+</table>
+
+<br>
+
+<a href="/admin">⬅ 관리자 홈</a>
+
+</body>
+</html>

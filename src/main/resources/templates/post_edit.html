@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+
+<head>
+    <meta charset="UTF-8">
+    <title>글 수정</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<header class="top-bar">
+
+    <!-- 좌측 로고 -->
+    <div class="logo-area">
+        <a th:href="@{/}" class="logo">
+            <img src="/images/logo.png" alt="프리토크" class="logo-img">
+            <span class="logo-text">프리토크</span>
+        </a>
+    </div>
+
+    <!-- 우측 유저 메뉴 -->
+    <div class="user-menu">
+        <span class="username" th:text="${user.username + '님'}">사용자</span>
+        <a href="/post/write">글쓰기</a>
+        <a href="/my-posts">내가 쓴 글</a>
+        <a href="/logout">로그아웃</a>
+    </div>
+
+</header>
+
+<body>
+
+<div class="container">
+    <h2>글 수정</h2>
+
+    <form th:action="@{'/post/edit/' + ${post.id}}" method="post">
+        <input type="text" name="title" th:value="${post.title}" required>
+        <textarea name="content" rows="10" th:text="${post.content}"></textarea>
+
+        <button type="submit">수정 완료</button>
+    </form>
+
+    <p><a href="/" >목록으로</a></p>
+</div>
+
+</body>
+</html>

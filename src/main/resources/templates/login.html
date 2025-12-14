@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>로그인</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="container container-auth">
+  <h2>로그인</h2>
+
+  <!-- 로그인 실패 메시지 -->
+  <p th:if="${error}" class="login-error" th:text="${error}"></p>
+
+  <form action="/login" method="post">
+
+    <input type="text" name="username"
+           placeholder="아이디"
+           th:value="${username}" required>
+
+    <input type="password" name="password"
+           placeholder="비밀번호" required>
+
+    <button type="submit">로그인</button>
+  </form>
+
+  <p class="link"><a href="/signup">회원가입</a></p>
+</div>
+
+</body>
+</html>

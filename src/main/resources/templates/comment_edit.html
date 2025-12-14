@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>댓글 수정</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<bodyhead>
+  <body>
+
+  <main>
+    <div class="container" style="max-width:600px;">
+
+      <h2 style="text-align:center;">댓글 수정</h2>
+
+      <form th:action="@{/comment/edit/{id}(id=${comment.id})}"
+            method="post">
+
+            <textarea name="content"
+                      required
+                      style="min-height:120px;"
+                      th:text="${comment.content}"></textarea>
+
+        <div style="display:flex; gap:12px;">
+          <a th:href="@{/post/{id}(id=${comment.post.id})}"
+             class="btn-back">취소</a>
+
+          <button type="submit" class="btn-submit">
+            수정 완료
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </main>
+
+  </body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>관리자 페이지</title>
+</head>
+<body>
+
+<h2>🔐 관리자 페이지</h2>
+
+<p>
+  관리자: <strong th:text="${admin.username}"></strong>
+</p>
+
+<hr>
+
+<ul>
+  <li>
+    <a href="/admin/posts">📋 글 관리</a>
+  </li>
+  <li>
+    <a href="/">🏠 홈으로 이동</a>
+  </li>
+  <li>
+    <a href="/logout">🚪 로그아웃</a>
+  </li>
+</ul>
+
+</body>
+</html>

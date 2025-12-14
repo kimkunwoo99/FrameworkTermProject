@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title th:text="${post.title}">게시글 상세</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<!-- ===== 상단 헤더 ===== -->
+<header class="top-bar">
+  <div class="logo-area">
+    <a th:href="@{/}" class="logo">
+      <img src="/images/logo.png" class="logo-img">
+      <span class="logo-text">프리토크</span>
+    </a>
+  </div>
+
+  <div class="user-menu">
+    <span class="username"
+          th:text="${user != null ? user.username + '님' : '익명'}">
+    </span>
+    <a href="/post/write">글쓰기</a>
+    <a href="/my-posts">내가 쓴 글</a>
+    <a href="/logout">로그아웃</a>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+
+    <!-- ================= 게시글 헤더 ================= -->
+    <div class="post-header"
+         style="display:flex; justify-content:space-between; align-items:flex-start;">
+
+      <div>
+        <h2 th:text="${post.title}" style="margin-bottom:6px;"></h2>
+
+        <div class="post-meta">
+          <span th:text="${post.author}"></span>
+          <span>·</span>
+          <span th:text="${#temporals.format(post.createdAt,'yyyy-MM-dd HH:mm')}"></span>
+        </div>
+      </div>
+
+      <!-- 게시글 수정/삭제 -->
+      <div th:if="${user != null and user.username == post.author}"
+           class="post-actions">
+
+        <a th:href="@{/post/edit/{id}(id=${post.id})}"
+           class="post-btn btn-edit">
+          수정
+        </a>
+
+        <form th:action="@{/post/delete/{id}(id=${post.id})}"
+              method="post">
+          <button type="submit"
+                  class="post-btn btn-delete"
+                  onclick="return confirm('게시글을 삭제하시겠습니까?')">
+            삭제
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ================= 본문 ================= -->
+    <div class="post-content" style="margin:30px 0;">
+      <p th:text="${post.content}"></p>
+    </div>
+
+    <a href="/posts" class="btn-back">목록으로</a>
+
+    <hr class="divider">
+
+    <!-- ================= 댓글 ================= -->
+    <h3 class="comment-title">
+      댓글
+      <span style="color:#888; font-size:14px;">
+        (<span th:text="${comments != null ? #lists.size(comments) : 0}"></span>)
+      </span>
+    </h3>
+
+    <div class="comment-list">
+
+      <!-- 댓글 있을 때 -->
+      <div th:each="comment : ${comments ?: {}}"
+           class="comment-item">
+
+        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+
+          <div>
+            <div class="comment-meta">
+              <span th:text="${comment.author}"></span>
+
+              <!-- 게시글 작성자 배지 -->
+              <span th:if="${comment.author == post.author}"
+                    style="
+                      margin-left:6px;
+                      padding:2px 6px;
+                      font-size:11px;
+                      border-radius:6px;
+                      background:#e6f4ea;
+                      color:#2e7d32;
+                      font-weight:600;">
+                작성자
+              </span>
+
+              <span>·</span>
+              <span th:text="${#temporals.format(comment.createdAt,'yyyy-MM-dd HH:mm')}"></span>
+            </div>
+
+            <div class="comment-content"
+                 th:text="${comment.content}">
+            </div>
+          </div>
+
+          <!-- 댓글 수정/삭제 -->
+          <div th:if="${user != null and user.username == comment.author}"
+               class="post-actions">
+
+            <a th:href="@{/comment/edit/{id}(id=${comment.id})}"
+               class="post-btn btn-edit">
+              수정
+            </a>
+
+            <form th:action="@{/comment/delete/{id}(id=${comment.id})}"
+                  method="post">
+              <button type="submit"
+                      class="post-btn btn-delete"
+                      onclick="return confirm('댓글을 삭제하시겠습니까?')">
+                삭제
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- 댓글 없을 때 -->
+      <div th:if="${comments == null or #lists.isEmpty(comments)}"
+           class="empty-msg">
+        아직 댓글이 없습니다.
+      </div>
+
+    </div>
+
+    <!-- ================= 댓글 작성 ================= -->
+    <form th:action="@{/post/{id}/comment(id=${post.id})}"
+          method="post"
+          style="margin-top:24px;">
+
+      <textarea name="content"
+                placeholder="댓글을 입력하세요"
+                required></textarea>
+
+      <button class="btn-submit">
+        댓글 작성
+      </button>
+    </form>
+
+  </div>
+
+</main>
+
+</body>
+</html>

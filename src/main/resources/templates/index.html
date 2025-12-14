@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>자유 이야기 커뮤니티</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<!-- ===== 상단 헤더 ===== -->
+<header class="top-bar">
+
+    <!-- 좌측 로고 -->
+    <div class="logo-area">
+        <a th:href="@{/}" class="logo">
+            <img src="/images/logo.png" alt="프리토크" class="logo-img">
+            <span class="logo-text">프리토크</span>
+        </a>
+    </div>
+
+    <!-- 우측 유저 메뉴 -->
+    <div class="user-menu">
+        <span class="username" th:text="${user.username + '님'}">사용자</span>
+        <a href="/post/write">글쓰기</a>
+        <a href="/my-posts">내가 쓴 글</a>
+        <a href="/logout">로그아웃</a>
+    </div>
+
+</header>
+
+<!-- ===== 메인 콘텐츠 ===== -->
+<main>
+    <div class="container">
+
+        <!-- 제목 -->
+        <h2>자유 이야기 커뮤니티</h2>
+
+        <p class="board-desc">
+            주제 제한 없이, 기록과 공유를 위한 자유게시판
+        </p>
+
+        <!-- 액션 버튼 -->
+        <div class="action-group">
+            <a href="/posts">📄 게시판 보기</a>
+            <a href="/post/write">✏️ 글쓰기</a>
+        </div>
+
+        <!-- ===== 게시글 목록 ===== -->
+        <div class="post-list">
+
+            <!-- 게시글 있을 때 -->
+            <div class="post-item"
+                 th:each="post : ${posts}"
+                 th:if="${not #lists.isEmpty(posts)}">
+
+                <div class="post-card">
+
+                    <!-- 제목 -->
+                    <a th:href="@{/post/{id}(id=${post.id})}"
+                       class="post-title"
+                       th:text="${post.title}">
+                        게시글 제목
+                    </a>
+
+                    <!-- 메타 정보 -->
+                    <div class="post-meta">
+                        <span th:text="${post.author}">작성자</span>
+                        <span>·</span>
+                        <span th:text="${#temporals.format(post.createdAt, 'yyyy-MM-dd')}">
+                            날짜
+                        </span>
+                    </div>
+
+                    <!-- ✅ 내가 쓴 글일 때만 수정 / 삭제 -->
+                    <div class="post-actions"
+                         th:if="${user.username == post.author}">
+
+                        <a th:href="@{/post/edit/{id}(id=${post.id})}"
+                           class="post-btn btn-edit">
+                            수정
+                        </a>
+
+                        <form th:action="@{/post/delete/{id}(id=${post.id})}"
+                              method="post">
+                            <button type="submit"
+                                    class="post-btn btn-delete"
+                                    onclick="return confirm('정말 삭제하시겠습니까?')">
+                                삭제
+                            </button>
+                        </form>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 게시글 없을 때 -->
+            <div class="empty-msg"
+                 th:if="${#lists.isEmpty(posts)}">
+                아직 작성된 글이 없습니다.
+            </div>
+
+        </div>
+
+        <!-- 안내 문구 -->
+        <p class="notice">
+            이 공간은 자유롭게 생각을 기록하고 공유하는 커뮤니티입니다.<br>
+            타인에 대한 비방이나 부적절한 내용은 관리자에 의해 삭제될 수 있습니다.
+        </p>
+
+    </div>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>게시판 목록</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header class="top-bar">
+
+    <!-- 좌측 로고 -->
+    <div class="logo-area">
+        <a th:href="@{/}" class="logo">
+            <img src="/images/logo.png" alt="프리토크" class="logo-img">
+            <span class="logo-text">프리토크</span>
+        </a>
+    </div>
+
+    <!-- 우측 유저 메뉴 -->
+    <div class="user-menu">
+        <span class="username" th:text="${user.username + '님'}">사용자</span>
+        <a href="/post/write">글쓰기</a>
+        <a href="/my-posts">내가 쓴 글</a>
+        <a href="/logout">로그아웃</a>
+    </div>
+
+</header>
+<main>
+
+    <div class="container">
+
+        <!-- 페이지 제목 -->
+        <h2>게시판 목록</h2>
+        <p class="board-desc">
+            자유롭게 기록하고 공유하는 이야기 공간입니다.
+        </p>
+
+        <!-- 게시글 목록 -->
+        <div class="post-list">
+
+            <!-- 게시글 하나 -->
+            <div class="post-item"
+                 th:each="post : ${posts}">
+
+                <div class="post-card">
+
+                    <!-- 제목 (클릭 시 상세로 이동) -->
+                    <a th:href="@{/post/{id}(id=${post.id})}"
+                       class="post-title"
+                       th:text="${post.title}">
+                        게시글 제목
+                    </a>
+
+                    <!-- 메타 정보 -->
+                    <div class="post-meta">
+                        <span th:text="${post.author}">작성자</span>
+                        <span class="dot">·</span>
+                        <span th:text="${#temporals.format(post.createdAt, 'yyyy-MM-dd')}">
+                            날짜
+                        </span>
+                    </div>
+
+                    <!-- 작성자 본인일 때만 수정/삭제 -->
+                    <div class="post-actions" th:if="${user.username == post.author}">
+
+                        <a th:href="@{/post/edit/{id}(id=${post.id})}"
+                           class="post-btn btn-edit">
+                            수정
+                        </a>
+
+                        <form th:action="@{/post/delete/{id}(id=${post.id})}"
+                              method="post">
+                            <button type="submit"
+                                    class="post-btn btn-delete"
+                                    onclick="return confirm('정말 삭제하시겠습니까?')">
+                                삭제
+                            </button>
+                        </form>
+
+                    </div>
+
+
+
+                </div>
+            </div>
+
+            <!-- 글 없을 때 -->
+            <div class="empty-msg"
+                 th:if="${#lists.isEmpty(posts)}">
+                아직 작성된 글이 없습니다.
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+</html>

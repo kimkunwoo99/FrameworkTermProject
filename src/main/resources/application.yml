@@ -1,0 +1,27 @@
+spring:
+  # 1. 애플리케이션 이름 설정 (수정됨)
+  application:
+    name: TermProject
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/termproject?serverTimezone=Asia/Seoul&characterEncoding=UTF-8
+    username: root
+    password: "!rlarjsdn99"
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  # 2. Thymeleaf 경로 설정 (추가됨 - 가장 중요)
+  thymeleaf:
+    prefix: classpath:/templates/
+    suffix: .html
+    cache: false # 개발 중 캐싱 비활성화
+
+server:
+  port: 8080
